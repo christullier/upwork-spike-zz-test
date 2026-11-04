@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rolling Bean Coffee – Mobile Coffee Cart</title>
+  <meta name="description" content="Rolling Bean Coffee is a mobile coffee cart that serves small-batch espresso and fresh bakery at five spots each week.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☕</text></svg>">
+  <style>
+    :root {
+      --cream: #FAF6F0;
+      --ink: #2B1D14;
+      --accent: #B5651D;
+      --card: #FFFFFF;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      background: var(--card);
+      border-bottom: 1px solid rgba(43, 29, 20, 0.1);
+      z-index: 10;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.05rem;
+      text-decoration: none;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    nav a {
+      color: var(--ink);
+      text-decoration: none;
+      margin-left: 16px;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover { color: var(--accent); }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 72px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 5vw, 2.75rem);
+      margin: 0 0 12px;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      margin: 0 0 24px;
+      color: rgba(43, 29, 20, 0.8);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: var(--radius);
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 2px solid var(--accent);
+      background: var(--accent);
+      color: #fff;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .btn:hover { background: #9a5315; border-color: #9a5315; }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--accent);
+    }
+
+    .btn-outline:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn + .btn { margin-left: 10px; }
+
+    /* Sections */
+    section { padding: 48px 0; }
+
+    section h2 {
+      font-size: clamp(1.4rem, 4vw, 1.9rem);
+      margin: 0 0 6px;
+    }
+
+    .section-note {
+      margin: 0 0 24px;
+      color: rgba(43, 29, 20, 0.7);
+    }
+
+    /* Menu */
+    .menu-category-board {
+      display: grid;
+      gap: 20px;
+    }
+
+    .menu-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 1px 3px rgba(43, 29, 20, 0.08);
+    }
+
+    .menu-card h3 {
+      margin: 0 0 14px;
+      font-size: 1.15rem;
+      color: var(--accent);
+    }
+
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 8px 0;
+      border-top: 1px solid rgba(43, 29, 20, 0.08);
+    }
+
+    .menu-item:first-of-type { border-top: 0; padding-top: 0; }
+
+    .menu-item .name {
+      font-weight: 600;
+    }
+
+    .menu-item .desc {
+      display: block;
+      font-size: 0.87rem;
+      color: rgba(43, 29, 20, 0.65);
+      font-weight: 400;
+    }
+
+    .menu-item .price {
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .menu-extras {
+      margin-top: 16px;
+      font-size: 0.9rem;
+      color: rgba(43, 29, 20, 0.75);
+    }
+
+    /* Locations */
+    .schedule {
+      display: grid;
+      gap: 10px;
+    }
+
+    .schedule-row {
+      display: grid;
+      grid-template-columns: 110px 1fr auto;
+      gap: 6px 16px;
+      align-items: center;
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      box-shadow: 0 1px 3px rgba(43, 29, 20, 0.08);
+    }
+
+    .schedule-row.today {
+      border: 2px solid var(--accent);
+      background: #FBF1E7;
+    }
+
+    .schedule-row .day {
+      font-weight: 700;
+    }
+
+    .schedule-row .place {
+      font-weight: 600;
+    }
+
+    .schedule-row .address {
+      display: block;
+      font-size: 0.87rem;
+      color: rgba(43, 29, 20, 0.65);
+      font-weight: 400;
+    }
+
+    .schedule-row .badges {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: flex-end;
+    }
+
+    .schedule-row .time {
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    .schedule-row .closed {
+      color: rgba(43, 29, 20, 0.5);
+    }
+
+    .badge-today {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .map-link {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+
+    .map-link:hover { text-decoration: underline; }
+
+    /* Contact */
+    .contact-wrap {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(43, 29, 20, 0.08);
+      max-width: 560px;
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid rgba(43, 29, 20, 0.25);
+      border-radius: var(--radius);
+      font: inherit;
+      background: var(--cream);
+      color: var(--ink);
+    }
+
+    textarea { resize: vertical; min-height: 100px; }
+
+    .error-msg {
+      display: none;
+      color: #B3261E;
+      font-size: 0.83rem;
+      margin-top: 3px;
+    }
+
+    .field.invalid input,
+    .field.invalid textarea {
+      border-color: #B3261E;
+    }
+
+    .field.invalid .error-msg { display: block; }
+
+    form .btn {
+      justify-self: start;
+    }
+
+    #form-status {
+      margin: 12px 0 0;
+      font-weight: 600;
+      color: #2E6B34;
+      min-height: 1.4em;
+    }
+
+    .contact-details {
+      margin-top: 20px;
+      font-size: 0.95rem;
+    }
+
+    .contact-details a { color: var(--accent); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(43, 29, 20, 0.1);
+      padding: 20px 0 28px;
+      font-size: 0.88rem;
+      color: rgba(43, 29, 20, 0.65);
+      text-align: center;
+    }
+
+    /* Focus */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Responsive */
+    @media (min-width: 700px) {
+      .menu-category-board { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 699px) {
+      .schedule-row { grid-template-columns: 1fr; }
+      .schedule-row .badges {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .btn + .btn { margin-left: 0; margin-top: 10px; }
+      .hero .btn { display: block; max-width: 260px; margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <a class="logo" href="#top">☕ Rolling Bean Coffee</a>
+      <nav aria-label="Main navigation">
+        <a href="#menu">Menu</a>
+        <a href="#locations">Locations</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="container">
+      <h1>Fresh coffee, wherever you are.</h1>
+      <p>Small-batch espresso from our cart, five days a week.</p>
+      <a class="btn" href="#menu">See the menu</a>
+      <a class="btn btn-outline" href="#locations">Find us this week</a>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="container">
+      <h2>Menu</h2>
+      <p class="section-note">Espresso drinks pulled by hand, cold brew steeped in house, and bakery from the morning oven.</p>
+      <div id="menu-grid" class="menu-category-board"><!-- filled by script --></div>
+      <p class="menu-extras">Oat or almond milk +$0.75. Extra shot +$1.00.</p>
+    </div>
+  </section>
+
+  <section id="locations">
+    <div class="container">
+      <h2>This week's locations</h2>
+      <p class="section-note">We roll out at a different spot each weekday. Today's stop is marked below.</p>
+      <div id="schedule" class="schedule"><!-- filled by script --></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <h2>Contact</h2>
+      <p class="section-note">Book the cart for your event, or say hello.</p>
+      <div class="contact-wrap">
+        <form id="contact-form" novalidate>
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" required autocomplete="name">
+            <p class="error-msg" id="name-error">Please enter your name.</p>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required autocomplete="email">
+            <p class="error-msg" id="email-error">Please enter a valid email address.</p>
+          </div>
+          <div class="field">
+            <label for="event-date">Event date (optional)</label>
+            <input id="event-date" name="event-date" type="date">
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required minlength="10"></textarea>
+            <p class="error-msg" id="message-error">Please write at least 10 characters.</p>
+          </div>
+          <button class="btn" type="submit">Send message</button>
+          <p id="form-status" role="status"></p>
+        </form>
+        <div class="contact-details">
+          <p>📞 <a href="tel:+15550123456">(555) 012-3456</a><br>
+             ✉️ <a href="mailto:hello@rollingbean.example">hello@rollingbean.example</a><br>
+             📷 <a href="https://instagram.com/rollingbeancoffee" target="_blank" rel="noopener">@rollingbeancoffee</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Rolling Bean Coffee. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Edit the menu and the schedule here.
+    const MENU = [
+      {
+        category: 'Espresso',
+        items: [
+          { name: 'Espresso', desc: 'Double shot, house blend', price: 3.0 },
+          { name: 'Americano', desc: 'Espresso and hot water', price: 3.5 },
+          { name: 'Cappuccino', desc: 'Espresso, steamed milk, thick foam', price: 4.25 },
+          { name: 'Latte', desc: 'Espresso and steamed milk', price: 4.5 },
+          { name: 'Mocha', desc: 'Latte with dark chocolate', price: 5.0 },
+        ],
+      },
+      {
+        category: 'Cold',
+        items: [
+          { name: 'Cold Brew', desc: 'Steeped 18 hours', price: 4.5 },
+          { name: 'Iced Latte', desc: 'Espresso and cold milk over ice', price: 4.75 },
+          { name: 'Vanilla Cold Foam Brew', desc: 'Cold brew with vanilla cream foam', price: 5.5 },
+        ],
+      },
+      {
+        category: 'Other',
+        items: [
+          { name: 'Chai Latte', desc: 'Spiced black tea and milk', price: 4.5 },
+          { name: 'Hot Chocolate', desc: 'Dark chocolate and steamed milk', price: 3.75 },
+          { name: 'Butter Croissant', desc: 'Baked fresh each morning', price: 3.5 },
+          { name: 'Banana Bread', desc: 'Thick slice, with walnuts', price: 3.25 },
+        ],
+      },
+    ];
+
+    // Sunday comes first so the index matches new Date().getDay().
+    const SCHEDULE = [
+      { day: 'Sunday', place: 'Closed', address: '', time: '' },
+      { day: 'Monday', place: 'Riverside Park', address: '120 River St', time: '7:00 AM – 11:00 AM' },
+      { day: 'Tuesday', place: 'Tech Hub Plaza', address: '455 Market Ave', time: '7:00 AM – 12:00 PM' },
+      { day: 'Wednesday', place: 'Farmers Market', address: 'Main St & 3rd Ave', time: '8:00 AM – 1:00 PM' },
+      { day: 'Thursday', place: 'City Library', address: '88 Oak Blvd', time: '7:30 AM – 11:30 AM' },
+      { day: 'Friday', place: 'Harbor Pier', address: '1 Harbor Way', time: '7:00 AM – 2:00 PM' },
+      { day: 'Saturday', place: 'Closed', address: '', time: '' },
+    ];
+
+    function money(value) {
+      return '$' + value.toFixed(2);
+    }
+
+    function escapeHtml(text) {
+      return text.replace(/[&<>"']/g, function (char) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char];
+      });
+    }
+
+    function renderMenu() {
+      const board = document.getElementById('menu-grid');
+      board.innerHTML = MENU.map(function (group) {
+        const items = group.items.map(function (item) {
+          return '<div class="menu-item">' +
+            '<span class="name">' + escapeHtml(item.name) +
+            '<span class="desc">' + escapeHtml(item.desc) + '</span></span>' +
+            '<span class="price">' + money(item.price) + '</span>' +
+          '</div>';
+        }).join('');
+        return '<div class="menu-card"><h3>' + escapeHtml(group.category) + '</h3>' + items + '</div>';
+      }).join('');
+    }
+
+    function renderSchedule() {
+      const board = document.getElementById('schedule');
+      // Monday first, Sunday last.
+      const order = SCHEDULE.slice(1).concat(SCHEDULE[0]);
+      const today = new Date().getDay();
+      board.innerHTML = order.map(function (row) {
+        const closed = row.place === 'Closed';
+        const todayBadge = row === SCHEDULE[today] ? '<span class="badge-today">Today</span>' : '';
+        const rightSide = closed
+          ? '<span class="time closed">Closed</span>' + todayBadge
+          : '<span class="time">' + escapeHtml(row.time) + '</span>' + todayBadge;
+        const placeCell = closed
+          ? '<span class="place">' + escapeHtml(row.day) + '</span><span class="address"></span>'
+          : '<span class="place">' + escapeHtml(row.day) + ': ' + escapeHtml(row.place) +
+            '<span class="address">' + escapeHtml(row.address) + '</span></span>';
+        const mapCell = closed
+          ? ''
+          : '<a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' +
+            encodeURIComponent(row.place + ' ' + row.address) + '">Map</a>';
+        return '<div class="schedule-row' + (row === SCHEDULE[today] ? ' today' : '') + '">' +
+          '<span class="day">' + escapeHtml(row.day) + '</span>' +
+          '<span>' + (closed ? '' : placeCell) + '</span>' +
+          '<span class="badges">' + (closed ? '' : mapCell) + rightSide + '</span>' +
+        '</div>';
+      }).join('');
+    }
+
+    // To send real email, set the form action to a Formspree URL.
+    const form = document.getElementById('contact-form');
+
+    function setError(input, bad) {
+      const field = input.closest('.field');
+      field.classList.toggle('invalid', bad);
+      return !bad;
+    }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      const name = form.elements.namedItem('name');
+      const email = form.elements.namedItem('email');
+      const message = form.elements.namedItem('message');
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+      const checks = [
+        setError(name, name.value.trim() === ''),
+        setError(email, !emailOk),
+        setError(message, message.value.trim().length < 10),
+      ];
+      if (checks.includes(false)) {
+        document.getElementById('form-status').textContent = '';
+        return;
+      }
+      document.getElementById('form-status').textContent = 'Thanks! We will reply within one day.';
+      form.reset();
+    });
+
+    renderMenu();
+    renderSchedule();
+  </script>
+</body>
+</html>
